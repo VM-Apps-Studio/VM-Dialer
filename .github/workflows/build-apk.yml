@@ -67,7 +67,7 @@ jobs:
         run: rm -f "$RUNNER_TEMP/vm-dialer-release.jks"
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: VM-Dialer-APK
           path: |
