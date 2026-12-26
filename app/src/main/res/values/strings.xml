@@ -274,4 +274,19 @@
     <string name="backup_json_restored">Backup restored successfully</string>
     <string name="backup_json_exported">Backup exported successfully</string>
     <string name="backup_failed">Operation failed</string>
+
+    <!-- In-App Auto-Updater -->
+    <string name="update_section_title">App Update</string>
+    <string name="update_check_btn">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">You are on the latest version (%1$s)</string>
+    <string name="update_check_failed">Could not check for updates</string>
+    <string name="update_available_title">Update Available: v%1$s</string>
+    <string name="update_available_msg">A newer build (Build %1$d) is ready to download and install.</string>
+    <string name="update_download_btn">Update Now</string>
+    <string name="update_install_btn">Install Now</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_download_failed">Download failed. Please retry.</string>
+    <string name="update_permission_hint">Allow "Install unknown apps" and press Back—install starts automatically.</string>
+    <string name="update_later_btn">Later</string>
 </resources>

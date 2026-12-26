@@ -1,0 +1,124 @@
+name: Publish Release & Update versions.json
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-vm-dialer-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Read version metadata
+        id: ver
+        run: |
+          VNAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -n1)
+          VCODE=$(grep -oP 'versionCode\s*=\s*\K\d+' app/build.gradle.kts | head -n1)
+          echo "versionName=$VNAME" >> "$GITHUB_OUTPUT"
+          echo "versionCode=$VCODE" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VNAME}-b${VCODE}" >> "$GITHUB_OUTPUT"
+
+      - name: Decode persistent keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.VM_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.VM_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.VM_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.VM_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASS" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASS" ]; then
+            echo "ERROR: Set VM_KEYSTORE_BASE64, VM_KEYSTORE_PASSWORD, VM_KEY_ALIAS, VM_KEY_PASSWORD first."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | tr -d '\n\r ' | base64 -d > "$RUNNER_TEMP/vm-dialer-release.jks"
+
+      - name: Build Signed Release APK
+        env:
+          VM_KEYSTORE_PATH: ${{ runner.temp }}/vm-dialer-release.jks
+          VM_KEYSTORE_PASSWORD: ${{ secrets.VM_KEYSTORE_PASSWORD }}
+          VM_KEY_ALIAS: ${{ secrets.VM_KEY_ALIAS }}
+          VM_KEY_PASSWORD: ${{ secrets.VM_KEY_PASSWORD }}
+        run: gradle testDebugUnitTest assembleRelease --no-daemon
+
+      - name: Rename release APK
+        run: |
+          APK_NAME="VM-Dialer-v${{ steps.ver.outputs.versionName }}-b${{ steps.ver.outputs.versionCode }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release & upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.ver.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "VM Dialer v${{ steps.ver.outputs.versionName }} (Build ${{ steps.ver.outputs.versionCode }})" --notes "Release build ${{ steps.ver.outputs.versionCode }}"
+          gh release upload "$TAG" "$APK_NAME" --clobber
+
+      - name: Update shared vm-app-releases/versions.json safely (rebase retry)
+        if: env.RELEASES_TOKEN != ''
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          VNAME: ${{ steps.ver.outputs.versionName }}
+          VCODE: ${{ steps.ver.outputs.versionCode }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          APK_URL="https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}"
+          git clone "https://x-access-token:${RELEASES_TOKEN}@github.com/VM-Apps-Studio/vm-app-releases.git" /tmp/vm-releases
+          cd /tmp/vm-releases
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - << 'PY'
+          import json, os
+          from pathlib import Path
+
+          p = Path("versions.json")
+          data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          data["vm-dialer"] = {
+              "versionName": os.environ["VNAME"],
+              "versionCode": int(os.environ["VCODE"]),
+              "apkUrl": f"https://github.com/{os.environ['REPO']}/releases/download/{os.environ['TAG']}/{os.environ['APK_NAME']}",
+              "notes": f"VM Dialer v{os.environ['VNAME']} (Build {os.environ['VCODE']})"
+          }
+          p.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+            git add versions.json
+            if git diff --cached --quiet; then
+              echo "versions.json already up to date."
+              break
+            fi
+            git commit -m "Update vm-dialer to v${VNAME} (b${VCODE})"
+            if git push origin main; then
+              echo "Updated versions.json cleanly on attempt $attempt."
+              break
+            fi
+            echo "Push conflict on attempt $attempt; retrying after rebase..."
+            sleep 3
+          done
+
+      - name: Clean up keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/vm-dialer-release.jks"

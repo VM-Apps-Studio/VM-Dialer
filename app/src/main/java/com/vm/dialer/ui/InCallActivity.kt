@@ -28,7 +28,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddCall
+import androidx.compose.material.icons.rounded.AddIcCall
 import androidx.compose.material.icons.rounded.BluetoothAudio
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CallEnd
@@ -470,7 +470,7 @@ private fun ActiveCallUi(
                         )
                     }
                     InCallControlButton(
-                        icon = Icons.Rounded.AddCall,
+                        icon = Icons.Rounded.AddIcCall,
                         label = stringResource(R.string.call_action_add_call),
                         active = false,
                         onClick = onAddCall

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.SimCard
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -77,6 +78,7 @@ fun SettingsScreen(
     onDefaultSimChange: (String?) -> Unit,
     onOpenSpeedDial: () -> Unit,
     onOpenBackupImport: () -> Unit,
+    onCheckForUpdates: () -> Unit,
     onOpenOnboarding: () -> Unit,
     onRequestDefaultDialer: () -> Unit,
     onEraseAppData: () -> Unit
@@ -322,6 +324,13 @@ fun SettingsScreen(
                 .padding(horizontal = 16.dp)
         ) {
             Column {
+                VmSettingsRow(
+                    title = stringResource(R.string.update_check_btn),
+                    subtitle = stringResource(R.string.update_section_title),
+                    icon = Icons.Rounded.SystemUpdate,
+                    onClick = onCheckForUpdates,
+                    trailing = { Icon(Icons.Rounded.ChevronRight, contentDescription = null) }
+                )
                 VmSettingsRow(
                     title = stringResource(R.string.settings_backup_import),
                     subtitle = stringResource(R.string.settings_backup_import_desc),

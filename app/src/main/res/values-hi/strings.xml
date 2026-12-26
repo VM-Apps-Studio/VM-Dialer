@@ -274,4 +274,19 @@
     <string name="backup_json_restored">बैकअप सफलतापूर्वक रिस्टोर हुआ</string>
     <string name="backup_json_exported">बैकअप सफलतापूर्वक एक्सपोर्ट हुआ</string>
     <string name="backup_failed">कार्य पूरा नहीं हो सका</string>
+
+    <!-- In-App Auto-Updater -->
+    <string name="update_section_title">ऐप अपडेट</string>
+    <string name="update_check_btn">अपडेट जांचें</string>
+    <string name="update_checking">अपडेट जांचा जा रहा है…</string>
+    <string name="update_up_to_date">आप नवीनतम संस्करण (%1$s) पर हैं</string>
+    <string name="update_check_failed">अपडेट की जांच नहीं हो सकी</string>
+    <string name="update_available_title">नया अपडेट उपलब्ध: v%1$s</string>
+    <string name="update_available_msg">नया बिल्ड (Build %1$d) डाउनलोड और इंस्टॉल करने के लिए तैयार है।</string>
+    <string name="update_download_btn">अपडेट करें</string>
+    <string name="update_install_btn">इंस्टॉल करें</string>
+    <string name="update_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="update_download_failed">डाउनलोड असफल रहा। पुनः प्रयास करें।</string>
+    <string name="update_permission_hint">"Install unknown apps" की अनुमति दें और Back दबाएँ—इंस्टॉल अपने-आप शुरू होगा।</string>
+    <string name="update_later_btn">बाद में</string>
 </resources>

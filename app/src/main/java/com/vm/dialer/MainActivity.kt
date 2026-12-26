@@ -61,7 +61,10 @@ import androidx.navigation.navArgument
 import com.vm.dialer.core.model.CallLogEntry
 import com.vm.dialer.core.util.CsvExporter
 import com.vm.dialer.core.util.LocaleHelper
+import com.vm.dialer.core.update.AppUpdater
+import com.vm.dialer.core.update.UpdateInfo
 import com.vm.dialer.core.util.PermissionHelper
+import com.vm.dialer.ui.components.UpdatePromptDialog
 import com.vm.dialer.ui.navigation.NavRoutes
 import com.vm.dialer.ui.screens.BackupImportScreen
 import com.vm.dialer.ui.screens.ContactDetailScreen
@@ -138,6 +141,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             var pendingCsvEntries by remember { mutableStateOf<List<CallLogEntry>>(emptyList()) }
+            var availableUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
             val exportCsvLauncher = rememberLauncherForActivityResult(
                 ActivityResultContracts.CreateDocument("text/csv")
             ) { uri: Uri? ->
@@ -162,6 +166,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             LaunchedEffect(Unit) {
+                AppUpdater.checkForUpdate().getOrNull()?.let { availableUpdate = it }
                 if (intent?.getStringExtra(EXTRA_OPEN_TAB) == "recents") {
                     navController.navigate(NavRoutes.RECENTS) {
                         popUpTo(NavRoutes.DIALPAD) { saveState = true }
@@ -403,6 +408,22 @@ class MainActivity : AppCompatActivity() {
                                 },
                                 onOpenSpeedDial = { navController.navigate(NavRoutes.SPEED_DIAL) },
                                 onOpenBackupImport = { navController.navigate(NavRoutes.BACKUP_IMPORT) },
+                                onCheckForUpdates = {
+                                    scope.launch {
+                                        showMsg(getString(R.string.update_checking))
+                                        val res = AppUpdater.checkForUpdate()
+                                        if (res.isFailure) {
+                                            showMsg(getString(R.string.update_check_failed))
+                                        } else {
+                                            val info = res.getOrNull()
+                                            if (info != null) {
+                                                availableUpdate = info
+                                            } else {
+                                                showMsg(getString(R.string.update_up_to_date, BuildConfig.VERSION_NAME))
+                                            }
+                                        }
+                                    }
+                                },
                                 onOpenOnboarding = { navController.navigate(NavRoutes.ONBOARDING) },
                                 onRequestDefaultDialer = {
                                     PermissionHelper.createDefaultDialerIntent(this@MainActivity)?.let {
@@ -482,6 +503,19 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
 
+                // In-App Auto-Updater Dialog
+                availableUpdate?.let { info ->
+                    UpdatePromptDialog(
+                        updateInfo = info,
+                        onRequestUnknownAppsPermission = {
+                            runCatching {
+                                startActivity(AppUpdater.createUnknownSourcesIntent(this@MainActivity))
+                            }
+                        },
+                        onDismiss = { availableUpdate = null }
+                    )
+                }
+
                 // Dual SIM chooser dialog (shown only when 2+ SIMs and no default/remembered SIM)
                 pendingCall?.let { req ->
                     var rememberSim by remember { mutableStateOf(false) }
@@ -538,6 +572,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         viewModel.refreshAll()
+        AppUpdater.tryResumePendingInstall(this)
     }
 
     override fun onNewIntent(intent: Intent) {
