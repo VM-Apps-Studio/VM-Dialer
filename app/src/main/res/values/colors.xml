@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vm_teal_primary">#0F6B5E</color>
+    <color name="vm_surface_light">#F6F8F7</color>
+    <color name="vm_surface_dark">#0F1413</color>
+    <color name="vm_call_green">#15803D</color>
+    <color name="vm_call_red">#DC2626</color>
+</resources>

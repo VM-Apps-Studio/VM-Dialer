@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">VM Dialer</string>
+    <string name="nav_dialpad">कीपैड</string>
+    <string name="nav_recents">हालिया</string>
+    <string name="nav_contacts">संपर्क</string>
+    <string name="nav_favourites">पसंदीदा</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Actions & States -->
+    <string name="action_call">कॉल करें</string>
+    <string name="action_sms">संदेश</string>
+    <string name="action_share">शेयर</string>
+    <string name="action_copy">कॉपी</string>
+    <string name="action_copy_number">नंबर कॉपी करें</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_delete_all">सभी हटाएं</string>
+    <string name="action_delete_selected">चुने हुए हटाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_back">वापस</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_retry">पुनः प्रयास</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="action_skip">अभी छोड़ें</string>
+    <string name="action_grant">अनुमति दें</string>
+    <string name="action_open_settings">सेटिंग्स खोलें</string>
+    <string name="action_add_contact">संपर्क में जोड़ें</string>
+    <string name="action_create_contact">नया संपर्क</string>
+    <string name="action_select">चुनें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_paste">पेस्ट करें</string>
+    <string name="action_done">हो गया</string>
+    <string name="state_loading">लोड हो रहा है…</string>
+    <string name="state_error">कुछ गलत हो गया</string>
+    <string name="state_permission_needed">अनुमति आवश्यक है</string>
+    <string name="state_copied">क्लिपबोर्ड पर कॉपी हो गया</string>
+    <string name="state_deleted">हटा दिया गया</string>
+    <string name="state_saved">सेव हो गया</string>
+    <string name="unknown_number">अज्ञात</string>
+    <string name="private_number">प्राइवेट नंबर</string>
+    <string name="voicemail_label">वॉइसमेल</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">VM Dialer में आपका स्वागत है</string>
+    <string name="onboarding_subtitle">आपके फ़ोन के लिए तेज़, सुरक्षित और ऑफ़लाइन डायलर ऐप।</string>
+    <string name="onboarding_default_dialer_title">डिफ़ॉल्ट फ़ोन ऐप सेट करें</string>
+    <string name="onboarding_default_dialer_desc">इनकमिंग कॉल, कॉल स्क्रीन कंट्रोल और कॉल इतिहास को संभालने के लिए ज़रूरी है।</string>
+    <string name="onboarding_set_default_btn">डिफ़ॉल्ट बनाएं</string>
+    <string name="onboarding_already_default">डिफ़ॉल्ट डायलर सेट है</string>
+    <string name="onboarding_switch_back_title">कभी भी वापस कैसे बदलें</string>
+    <string name="onboarding_switch_back_desc">फ़ोन Settings → Apps → Default apps → Phone app खोलें और अपना पुराना फ़ोन ऐप चुनें।</string>
+    <string name="perm_call_phone_title">कॉल करने की अनुमति</string>
+    <string name="perm_call_phone_desc">कॉल बटन दबाने पर सीधे कॉल लगाता है।</string>
+    <string name="perm_phone_state_title">फ़ोन और SIM स्थिति</string>
+    <string name="perm_phone_state_desc">चालू कॉल और Dual SIM नेटवर्क की जानकारी पढ़ता है।</string>
+    <string name="perm_call_log_title">कॉल इतिहास की अनुमति</string>
+    <string name="perm_call_log_desc">हालिया कॉल दिखाने, फ़िल्टर करने और हटाने के लिए।</string>
+    <string name="perm_contacts_title">संपर्क की अनुमति</string>
+    <string name="perm_contacts_desc">कॉलर का नाम, T9 खोज, पसंदीदा और संपर्क एडिट करने के लिए।</string>
+    <string name="perm_notifications_title">कॉल नोटिफिकेशन</string>
+    <string name="perm_notifications_desc">इनकमिंग कॉल अलर्ट, चालू कॉल कंट्रोल और मिस्ड कॉल बैज दिखाता है।</string>
+    <string name="perm_fullscreen_title">फुल-स्क्रीन इनकमिंग कॉल</string>
+    <string name="perm_fullscreen_desc">लॉक स्क्रीन पर इनकमिंग कॉल स्क्रीन दिखाता है।</string>
+    <string name="perm_granted">मिली हुई है</string>
+    <string name="perm_denied">नहीं मिली</string>
+    <string name="perm_request_all">अनुमतियाँ दें</string>
+    <string name="onboarding_emergency_note">आपातकालीन (Emergency) कॉल बिना अनुमति या डिफ़ॉल्ट डायलर के भी हमेशा काम करती हैं।</string>
+
+    <!-- Dial Pad -->
+    <string name="dialpad_hint">नंबर या नाम लिखें</string>
+    <string name="dialpad_add_to_contacts">संपर्क में जोड़ें</string>
+    <string name="dialpad_redial_hint">आखिरी नंबर दोबारा मिलाने के लिए कॉल दबाएं</string>
+    <string name="dialpad_speed_dial_empty">कुंजी %1$s के लिए स्पीड डायल सेट नहीं है</string>
+    <string name="dialpad_voicemail_missing">इस SIM पर वॉइसमेल नंबर सेट नहीं है</string>
+    <string name="dialpad_no_sim">कोई SIM कार्ड नहीं मिला</string>
+    <string name="dialpad_call_failed">कॉल नहीं लग सका</string>
+    <string name="dialpad_backspace_desc">हटाएं</string>
+    <string name="dialpad_call_desc">कॉल लगाएं</string>
+    <string name="dialpad_t9_matches">मिलान (%1$d)</string>
+    <string name="sim_choose_title">SIM चुनें</string>
+    <string name="sim_label_slot">SIM %1$d</string>
+    <string name="sim_remember_contact">इस संपर्क के लिए याद रखें</string>
+
+    <!-- Recents / Call History -->
+    <string name="recents_title">हालिया</string>
+    <string name="recents_search_hint">नाम, नंबर या T9 खोजें</string>
+    <string name="recents_empty">कोई कॉल इतिहास नहीं मिला</string>
+    <string name="recents_empty_filtered">इस फ़िल्टर में कोई कॉल नहीं है</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_incoming">इनकमिंग</string>
+    <string name="filter_outgoing">आउटगोइंग</string>
+    <string name="filter_missed">मिस्ड</string>
+    <string name="filter_rejected">रिजेक्टेड</string>
+    <string name="filter_date_range">तारीख़ चुनें</string>
+    <string name="filter_date_clear">तारीख़ हटाएं</string>
+    <string name="date_from">शुरुआती तारीख़</string>
+    <string name="date_to">आखिरी तारीख़</string>
+    <string name="group_today">आज</string>
+    <string name="group_yesterday">कल</string>
+    <string name="call_type_incoming">इनकमिंग</string>
+    <string name="call_type_outgoing">आउटगोइंग</string>
+    <string name="call_type_missed">मिस्ड</string>
+    <string name="call_type_rejected">रिजेक्टेड</string>
+    <string name="call_type_blocked">ब्लॉक</string>
+    <string name="call_type_voicemail">वॉइसमेल</string>
+    <string name="call_duration_sec">%1$d से.</string>
+    <string name="call_duration_min_sec">%1$d मि. %2$d से.</string>
+    <string name="call_duration_hr_min">%1$d घं. %2$d मि.</string>
+    <string name="recents_delete_one_title">यह कॉल एंट्री हटाएं?</string>
+    <string name="recents_delete_one_msg">यह चुनी हुई कॉल एंट्री आपके फ़ोन से हटा दी जाएगी।</string>
+    <string name="recents_delete_selected_title">%1$d कॉल एंट्री हटाएं?</string>
+    <string name="recents_delete_all_title">पूरा कॉल इतिहास साफ़ करें?</string>
+    <string name="recents_delete_all_msg">इससे आपके फ़ोन का सारा कॉल इतिहास हमेशा के लिए हट जाएगा।</string>
+    <string name="recents_export_csv">CSV एक्सपोर्ट</string>
+    <string name="recents_export_success">CSV एक्सपोर्ट हुआ (%1$d एंट्री)</string>
+    <string name="recents_export_failed">CSV एक्सपोर्ट असफल रहा</string>
+    <string name="recents_selected_count">%1$d चुने हुए</string>
+    <string name="recents_permission_desc">हालिया कॉल देखने और संभालने के लिए कॉल इतिहास की अनुमति दें।</string>
+
+    <!-- Contacts -->
+    <string name="contacts_title">संपर्क</string>
+    <string name="contacts_search_hint">नाम, नंबर या T9 खोजें</string>
+    <string name="contacts_empty">कोई संपर्क नहीं मिला</string>
+    <string name="contacts_permission_desc">संपर्क देखने, खोजने और एडिट करने के लिए संपर्क की अनुमति दें।</string>
+    <string name="contacts_count">%1$d संपर्क</string>
+    <string name="contacts_frequent">अक्सर कॉल किए गए</string>
+    <string name="contacts_new">नया संपर्क</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">पसंदीदा</string>
+    <string name="favourites_empty">अभी कोई पसंदीदा संपर्क नहीं है</string>
+    <string name="favourites_empty_hint">तेज़ कॉल के लिए किसी संपर्क पर स्टार लगाएं।</string>
+    <string name="favourite_add">पसंदीदा में जोड़ें</string>
+    <string name="favourite_remove">पसंदीदा से हटाएं</string>
+
+    <!-- Contact Detail -->
+    <string name="contact_detail_title">संपर्क विवरण</string>
+    <string name="contact_numbers">फ़ोन नंबर</string>
+    <string name="contact_emails">ईमेल पते</string>
+    <string name="contact_notes">नोट्स</string>
+    <string name="contact_preferred_sim">पसंदीदा SIM</string>
+    <string name="contact_sim_ask">हर बार पूछें</string>
+    <string name="contact_default_number">डिफ़ॉल्ट</string>
+    <string name="contact_set_default">डिफ़ॉल्ट बनाएं</string>
+    <string name="contact_history">कॉल इतिहास</string>
+    <string name="contact_history_empty">इस संपर्क के साथ अभी कोई कॉल नहीं है</string>
+    <string name="contact_delete_title">संपर्क हटाएं?</string>
+    <string name="contact_delete_msg">क्या आप %1$s को अपने संपर्कों से हटाना चाहते हैं? इसे वापस नहीं लाया जा सकता।</string>
+    <string name="contact_not_found">संपर्क नहीं मिला</string>
+
+    <!-- Contact Editor -->
+    <string name="editor_new_title">नया संपर्क बनाएं</string>
+    <string name="editor_edit_title">संपर्क एडिट करें</string>
+    <string name="editor_name">पूरा नाम</string>
+    <string name="editor_phone">फ़ोन नंबर</string>
+    <string name="editor_phone_label">लेबल</string>
+    <string name="editor_add_number">नंबर जोड़ें</string>
+    <string name="editor_email">ईमेल</string>
+    <string name="editor_note">नोट</string>
+    <string name="editor_account">अकाउंट में सेव करें</string>
+    <string name="editor_account_phone">फ़ोन (लोकल)</string>
+    <string name="editor_pick_photo">फ़ोटो चुनें</string>
+    <string name="editor_error_empty">नाम या फ़ोन नंबर लिखें</string>
+    <string name="editor_save_failed">संपर्क सेव नहीं हो सका</string>
+    <string name="label_mobile">मोबाइल</string>
+    <string name="label_home">घर</string>
+    <string name="label_work">ऑफ़िस</string>
+    <string name="label_other">अन्य</string>
+
+    <!-- Incoming & In-Call Screens -->
+    <string name="call_state_incoming">इनकमिंग कॉल</string>
+    <string name="call_state_dialing">कॉल लग रही है…</string>
+    <string name="call_state_ringing">घंटी बज रही है…</string>
+    <string name="call_state_active">कॉल चालू है</string>
+    <string name="call_state_holding">होल्ड पर</string>
+    <string name="call_state_disconnected">कॉल समाप्त</string>
+    <string name="call_state_conference">कॉन्फ्रेंस कॉल</string>
+    <string name="call_action_answer">उठाएं</string>
+    <string name="call_action_reject">काटें</string>
+    <string name="call_action_end">समाप्त</string>
+    <string name="call_action_mute">म्यूट</string>
+    <string name="call_action_unmute">अनम्यूट</string>
+    <string name="call_action_speaker">स्पीकर</string>
+    <string name="call_action_earpiece">ईयरपीस</string>
+    <string name="call_action_bluetooth">ब्लूटूथ</string>
+    <string name="call_action_wired">हेडसेट</string>
+    <string name="call_action_keypad">कीपैड</string>
+    <string name="call_action_hold">होल्ड</string>
+    <string name="call_action_resume">चालू करें</string>
+    <string name="call_action_add_call">नई कॉल</string>
+    <string name="call_action_swap">अदला-बदली</string>
+    <string name="call_action_merge">मर्ज करें</string>
+    <string name="call_waiting_title">दूसरी कॉल आ रही है</string>
+    <string name="call_waiting_hold_answer">होल्ड कर उठाएं</string>
+    <string name="call_waiting_end_answer">काट कर उठाएं</string>
+    <string name="call_no_active">कोई चालू कॉल नहीं है</string>
+    <string name="call_audio_route">ऑडियो आउटपुट</string>
+    <string name="call_swipe_hint">उठाने या काटने के लिए स्वाइप करें या टैप करें</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_incoming">इनकमिंग कॉल</string>
+    <string name="notif_channel_ongoing">चालू कॉल</string>
+    <string name="notif_channel_missed">मिस्ड कॉल</string>
+    <string name="notif_missed_title">मिस्ड कॉल</string>
+    <string name="notif_missed_count">%1$d मिस्ड कॉल</string>
+    <string name="notif_call_back">वापस कॉल करें</string>
+    <string name="notif_ongoing_text">कॉल पर लौटने के लिए टैप करें</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_section_general">भाषा और थीम</string>
+    <string name="settings_language">भाषा</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_english">English</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_amoled">AMOLED प्योर ब्लैक</string>
+    <string name="settings_accent">एक्सेंट रंग</string>
+    <string name="accent_teal">टील</string>
+    <string name="accent_blue">नीला</string>
+    <string name="accent_green">हरा</string>
+    <string name="accent_saffron">केसरिया</string>
+    <string name="accent_purple">बैंगनी</string>
+    <string name="accent_rose">गुलाबी</string>
+    <string name="settings_section_dialing">कॉलिंग और कीपैड</string>
+    <string name="settings_dial_tones">डायल पैड टोन</string>
+    <string name="settings_dial_vibration">डायल पैड वाइब्रेशन</string>
+    <string name="settings_default_sim">डिफ़ॉल्ट कॉलिंग SIM</string>
+    <string name="settings_sim_ask">हर बार पूछें</string>
+    <string name="settings_speed_dial">स्पीड डायल (कुंजी 2–9)</string>
+    <string name="settings_speed_dial_desc">तेज़ कॉल के लिए नंबर कुंजियों पर संपर्क जोड़ें</string>
+    <string name="settings_section_system">डिफ़ॉल्ट फ़ोन और अनुमतियाँ</string>
+    <string name="settings_default_dialer_status">डिफ़ॉल्ट डायलर स्थिति</string>
+    <string name="settings_permissions_status">अनुमतियाँ</string>
+    <string name="settings_section_data">डेटा, बैकअप और इम्पोर्ट</string>
+    <string name="settings_backup_import">बैकअप, रिस्टोर और VCF</string>
+    <string name="settings_backup_import_desc">संपर्क VCF इम्पोर्ट/एक्सपोर्ट, सेटिंग्स और स्पीड डायल बैकअप</string>
+    <string name="settings_erase_app_data">ऐप डेटा साफ़ करें</string>
+    <string name="settings_erase_app_data_desc">केवल VM Dialer की सेटिंग्स और स्पीड डायल हटेंगे। सिस्टम संपर्क और कॉल इतिहास सुरक्षित रहेंगे।</string>
+    <string name="settings_erase_confirm_title">ऐप डेटा साफ़ करें?</string>
+    <string name="settings_erase_confirm_msg">इससे स्पीड डायल, SIM प्राथमिकताएँ और ऐप सेटिंग्स साफ़ हो जाएँगी। आपके फ़ोन के संपर्क और कॉल इतिहास नहीं हटेंगे।</string>
+    <string name="settings_erased">ऐप डेटा साफ़ हो गया</string>
+    <string name="settings_version">संस्करण %1$s (%2$d)</string>
+
+    <!-- Speed Dial -->
+    <string name="speed_dial_title">स्पीड डायल</string>
+    <string name="speed_dial_key">कुंजी %1$d</string>
+    <string name="speed_dial_voicemail_hint">कुंजी 1 वॉइसमेल के लिए सुरक्षित है</string>
+    <string name="speed_dial_empty">सेट नहीं है</string>
+    <string name="speed_dial_assign">नंबर जोड़ें</string>
+    <string name="speed_dial_remove">हटाएं</string>
+    <string name="speed_dial_pick_contact">संपर्क चुनें</string>
+    <string name="speed_dial_enter_number">फ़ोन नंबर लिखें</string>
+
+    <!-- Backup / Import / Export -->
+    <string name="backup_title">बैकअप और इम्पोर्ट</string>
+    <string name="backup_vcf_section">संपर्क (VCF)</string>
+    <string name="backup_vcf_export">संपर्क VCF में एक्सपोर्ट करें</string>
+    <string name="backup_vcf_import">VCF से संपर्क इम्पोर्ट करें</string>
+    <string name="backup_vcf_preview">%1$d संपर्क इम्पोर्ट के लिए तैयार (%2$d संभावित डुप्लीकेट)</string>
+    <string name="backup_vcf_imported">%1$d संपर्क इम्पोर्ट हुए</string>
+    <string name="backup_vcf_exported">%1$d संपर्क VCF में एक्सपोर्ट हुए</string>
+    <string name="backup_json_section">ऐप सेटिंग्स और स्पीड डायल (JSON)</string>
+    <string name="backup_json_export">JSON बैकअप एक्सपोर्ट करें</string>
+    <string name="backup_json_import">JSON बैकअप रिस्टोर करें</string>
+    <string name="backup_json_preview">वैध बैकअप: %1$d स्पीड डायल, %2$d SIM प्राथमिकताएँ</string>
+    <string name="backup_json_invalid">अमान्य या खराब बैकअप फ़ाइल</string>
+    <string name="backup_json_restored">बैकअप सफलतापूर्वक रिस्टोर हुआ</string>
+    <string name="backup_json_exported">बैकअप सफलतापूर्वक एक्सपोर्ट हुआ</string>
+    <string name="backup_failed">कार्य पूरा नहीं हो सका</string>
+</resources>
