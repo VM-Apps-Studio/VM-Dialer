@@ -16,7 +16,7 @@ junit = "4.13.2"
 androidxJunit = "1.2.1"
 espressoCore = "3.6.1"
 materialIconsExtended = "1.7.6"
-coreSplashscreen = "1.0.1"
+coreSplashscreen = "1.2.0"
 json = "20240303"
 
 [libraries]
